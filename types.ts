@@ -12,6 +12,13 @@ export interface SubjectDetail {
   description: string;
 }
 
+export interface ExamDetail {
+  name: string;
+  type: 'Entrance' | 'Job Selection' | 'Certification'; // e.g. JEE (Entrance) vs UPSC (Job)
+  description: string;
+  frequency?: string; // e.g. "Once a year"
+}
+
 export interface EducationalPath {
   name: string;
   duration: string; // e.g. "4 Years" or "6 Months"
@@ -27,9 +34,10 @@ export interface Specialization {
 export interface CareerDetail {
   title: string;
   description: string;
+  sector: string; // e.g. "Government", "Private", "Healthcare"
   educationalPaths: EducationalPath[]; // Detailed course info
+  competitiveExams: ExamDetail[]; // SPECIFIC competitive exams
   admissionProcess: {
-    exams: string[];
     steps: string[];
   };
   topCollegesOrInstitutes: string[];
